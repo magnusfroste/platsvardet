@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Platsvärdet – bygg tal med hundrablock, tior och ettor</title>
+<meta name="description" content="Platsvärdet: bygg tal av hundrablock, tiostavar och ettor, läs maskinens block som tal och bygg decimaltal. 15 uppgifter, tre nivåer, matte åk 4–6.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+<script src="data.js" defer></script>
+<script src="ljud/lines.js" defer></script>
+<script src="ljud/rosten.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- ===================== START ===================== -->
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte"></div>
+    <h1>Platsvärdet</h1>
+    <p class="ingress">Bygg tal med hundrablock, tiostavar och ettor. Läs av maskinen.
+    Bygg decimaltal med tiondelar.</p>
+    <button id="spela" class="stor">Spela</button>
+    <div class="larare">
+      <h2>För dig som vuxen</h2>
+      <p><strong>Matte åk 4–6 · positionssystemet.</strong> Tre nivåer med fem uppgifter var:
+      bygga tal i en talmaskin, läsa av block som tal (med nollfällor som 407 / 47 / 470) och
+      bygga tal i decimalform. Stjärna ges vid rätt svar på första försöket; ett fel ger en ny
+      chans utan stjärna. Ingen tidspress, inga konton, ingen reklam.</p>
+      <p class="citat">Lgr22, matematik åk 4–6: ”Positionssystemet och hur det används för att beskriva hela tal och tal i decimalform.”</p>
+      <p class="liten">Rösten är förinspelad (omni, via Shipholm). Allt ljud kan stängas av
+      med högtalarknappen. Appen samlar inga uppgifter om barnet.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SPEL ===================== -->
+<main id="spel" hidden>
+  <header>
+    <button id="nivaKnapp" class="chip" aria-label="Byt nivå">Nivå 1</button>
+    <div id="stjarnor" class="chip" aria-label="Stjärnor"><span class="stjarna">★</span><span id="stjarnTal">0</span></div>
+    <button id="ljudknapp" class="chip ikon" aria-label="Stäng av ljudet">🔊</button>
+  </header>
+
+  <div id="fragaRad">
+    <p id="fraga">Bygg 520</p>
+  </div>
+
+  <div id="maskin" aria-label="Talmaskinen">
+    <div id="display"><span id="displayTal">0</span></div>
+    <div id="kolumner"></div>
+    <button id="klar" class="stor">Klar!</button>
+  </div>
+
+  <div id="kortRad" hidden></div>
+
+  <div id="fbRad">
+    <div id="kotteRuta"></div>
+    <p id="fbText" aria-live="polite"></p>
+  </div>
+</main>
+
+<!-- ===================== SLUT ===================== -->
+<div id="ruta" hidden>
+  <div id="rutaKotte"></div>
+  <h2>Alla nivåer klara!</h2>
+  <p id="rutaText"></p>
+  <button id="spelaIgen" class="stor">En runda till</button>
+</div>
+
+</body>
+</html>

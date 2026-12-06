@@ -1,0 +1,15 @@
+Platsvärdet – en skolapp från skolappar.org
+
+Röst: förinspelade mp3-filer med rösten "omni" via Shipholm (api.shipholm.com).
+Ingen talsyntes i webbläsaren används någonstans i appen.
+
+Figur: Kotten är ritad i SVG direkt i appens kod (kotten i app.js), ingen
+tredjepartsbild och inget typsnitt från CDN.
+
+Lgr22-citatet är ordagrant ur läroplanen för matematik, åk 4–6:
+"Positionssystemet och hur det används för att beskriva hela tal och tal i decimalform."
+
+Källhänvisning för blockmodellen: hundrablock, tiostavar, entalskuber och
+tiondelsremsor är standardmaterial i svensk matematikundervisning (se t.ex.
+Skolverkets bedömningsstöd i taluppfattning). Appen bygger inga nya påståenden
+om matematik – den visar bara positionssystemet.

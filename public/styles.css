@@ -1,0 +1,168 @@
+/* styles.css – Platsvärdet (papper + en accent, familjens språk) */
+:root {
+  --papper: #FBF7EF;
+  --bläck: #2C2A26;
+  --accent: #3D5A80;
+  --accent-mörk: #2C4463;
+  --guld: #E8B94A;
+  --linje: rgba(44, 42, 38, 0.14);
+  --hundra: #3D5A80;
+  --tio: #4A7C59;
+  --etta: #E0A63C;
+  --tiondel: #7FA3C7;
+  --u: clamp(3px, 0.62vmin, 6.5px); /* blockenhet: hundrablock = 10u */
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: var(--papper); color: var(--bläck);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+body { touch-action: manipulation; }
+button { font: inherit; color: inherit; touch-action: manipulation; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- startskärm (rullar internt) ---------- */
+#startskarm { position: fixed; inset: 0; z-index: 10; background: var(--papper); overflow-y: auto; }
+.startinre {
+  max-width: 660px; margin: 0 auto;
+  padding: 28px 20px 40px;
+  padding-left: calc(20px + env(safe-area-inset-left));
+  text-align: center;
+}
+#startkotte { width: 112px; margin: 8px auto 4px; }
+#startkotte svg, #kotteRuta svg, #rutaKotte svg { width: 100%; height: auto; display: block; }
+h1 { font-size: 36px; margin: 4px 0 8px; letter-spacing: -0.5px; }
+.ingress { font-size: 19px; line-height: 1.45; margin: 0 auto 18px; max-width: 460px; }
+.stor {
+  display: block; width: 100%; max-width: 380px; margin: 0 auto;
+  min-height: 64px; border: 0; border-radius: 18px;
+  background: var(--accent); color: #fff;
+  font-size: 24px; font-weight: 700;
+  box-shadow: 0 3px 0 var(--accent-mörk);
+  cursor: pointer;
+}
+.stor:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent-mörk); }
+.larare { margin-top: 30px; text-align: left; font-size: 16px; line-height: 1.5; color: #57524A; }
+.larare h2 { font-size: 18px; color: var(--bläck); margin: 0 0 6px; }
+.citat { border-left: 3px solid var(--accent); padding-left: 10px; font-style: italic; }
+.liten { font-size: 14px; }
+
+/* ---------- spel ---------- */
+#spel {
+  height: 100%; height: 100dvh;
+  display: flex; flex-direction: column;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+}
+header {
+  display: flex; align-items: center; gap: 8px;
+  padding-left: calc(80px + env(safe-area-inset-left)); /* Kottens hörn */
+  min-height: 72px;
+  flex: 0 0 auto;
+}
+.chip {
+  min-height: 44px; min-width: 44px; padding: 0 12px;
+  border: 1.5px solid var(--linje); border-radius: 12px;
+  background: #fff; font-size: 17px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer;
+}
+.chip.ikon { margin-left: auto; font-size: 20px; }
+.stjarna { color: var(--guld); font-size: 20px; }
+
+#fragaRad { flex: 0 0 auto; text-align: center; padding: 4px 0 2px; }
+#fraga { font-size: 26px; font-weight: 700; margin: 0; }
+
+#maskin { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; align-items: center; justify-content: center; }
+#display {
+  flex: 0 0 auto;
+  background: #fff; border: 2px solid var(--linje); border-radius: 14px;
+  padding: 2px 22px; margin: 4px auto 8px;
+  font-variant-numeric: tabular-nums;
+}
+#displayTal { font-size: 40px; font-weight: 800; letter-spacing: 2px; }
+#kolumner {
+  flex: 0 1 auto; display: flex; gap: 8px; width: 100%; max-width: 720px;
+  min-height: 0; max-height: 100%; justify-content: center;
+}
+.kol {
+  flex: 1 1 0; min-width: 0; max-width: 220px;
+  display: flex; flex-direction: column; align-items: center;
+  background: #fff; border: 2px solid var(--linje); border-radius: 16px;
+  padding: 6px 4px 8px;
+}
+.kolNamn { font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #7A746A; }
+.stack {
+  flex: 0 1 auto; width: 100%; min-height: clamp(110px, 20vh, 300px); max-height: 340px;
+  display: flex; flex-wrap: wrap; align-content: center; justify-content: center;
+  gap: clamp(2px, 0.45vmin, 5px); padding: 4px; overflow: hidden;
+}
+.b-hundra { width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: 5px; background: var(--hundra); }
+.b-tio { width: calc(var(--u) * 2.4); height: calc(var(--u) * 10); border-radius: 4px; background: var(--tio); }
+.b-etta { width: calc(var(--u) * 3.4); height: calc(var(--u) * 3.4); border-radius: 3px; background: var(--etta); }
+.b-tiondel { width: calc(var(--u) * 10); height: calc(var(--u) * 2.4); border-radius: 4px; background: var(--tiondel); }
+.kolTal { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.knappar { display: flex; gap: 6px; }
+.knappar button {
+  width: 60px; height: 60px; border: 0; border-radius: 14px;
+  font-size: 30px; font-weight: 800; line-height: 1;
+  background: #EFEAE0; cursor: pointer;
+}
+.knappar button.plus { background: var(--accent); color: #fff; }
+.knappar button:active { transform: scale(0.94); }
+.kol.puls { animation: puls 0.9s ease-in-out infinite; border-color: var(--accent); }
+@keyframes puls { 50% { box-shadow: 0 0 0 6px rgba(61, 90, 128, 0.25); } }
+.kol.fel { border-color: #C0574A; }
+
+#klar { flex: 0 0 auto; margin: 10px auto 0; max-width: 380px; }
+
+#kortRad {
+  flex: 0 0 auto; display: flex; gap: 10px; justify-content: center;
+  width: 100%; max-width: 720px; margin: 8px auto 0;
+}
+.kort {
+  flex: 1 1 0; min-height: 68px; max-width: 200px;
+  border: 2px solid var(--linje); border-radius: 16px; background: #fff;
+  font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.kort:active { transform: scale(0.96); }
+.kort.ratt { border-color: var(--tio); background: #EEF6EF; }
+.kort.fel { border-color: #C0574A; background: #FBEDEA; }
+.kort.puls { animation: puls 0.9s ease-in-out infinite; }
+
+#fbRad {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+  min-height: 64px; max-width: 720px; margin: 6px auto 0; width: 100%;
+}
+#kotteRuta { width: 56px; flex: 0 0 56px; }
+#fbText { margin: 0; font-size: 18px; line-height: 1.35; }
+
+/* ---------- slut ---------- */
+#ruta {
+  position: fixed; inset: 0; z-index: 20;
+  background: var(--papper);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 24px;
+}
+#rutaKotte { width: 110px; }
+#ruta h2 { font-size: 30px; margin: 8px 0 4px; }
+#rutaText { font-size: 20px; margin: 0 0 18px; }
+
+/* ---------- telefon ---------- */
+@media (max-width: 480px) {
+  #fraga { font-size: 22px; }
+  #displayTal { font-size: 32px; }
+  .knappar button { width: 52px; height: 52px; font-size: 26px; }
+  .kolNamn { font-size: 11px; letter-spacing: 0.5px; }
+  .kort { font-size: 24px; min-height: 60px; }
+  #fbText { font-size: 16px; }
+  #kotteRuta { width: 46px; flex-basis: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
