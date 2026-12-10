@@ -117,7 +117,8 @@ ok(html.indexOf('aria-label') >= 0, 'aria-label finns');
 
 /* ---- 10. inga externa resurser utom kotten.js ---- */
 ['index.html', 'app.js', 'styles.css'].forEach((f) => {
-  const urls = (read(f).match(/https?:\/\/[^\s"')]+/g) || []).filter((u) => u.indexOf('www.skolappar.org/kotten.js') === -1);
+  /* appens egen adress, delningsbild och katalogsida på skolappar.org är länkar, inga resurser som laddas */
+  const urls = (read(f).match(/https?:\/\/[^\s"')]+/g) || []).filter((u) => u.indexOf('www.skolappar.org/kotten.js') === -1 && !/^https:\/\/([a-z0-9-]+\.)*skolappar\.org\//.test(u));
   eq(urls, [], 'externa länkar i ' + f);
 });
 

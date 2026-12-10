@@ -152,6 +152,7 @@
     S.forsok = 0;
     S.hund = 0; S.tio = 0; S.ett = 0; S.tiondel = 0;
     S.fas = 'fraga';
+    $('#nastarad').hidden = true;
     $('#fraga').textContent = t.typ === 'bygg'
       ? 'Bygg ' + (t.dec ? t.tal : t.tal)
       : 'Vilket tal visar maskinen?';
@@ -202,7 +203,13 @@
     setKotte('firar', S.uppg.rattText);
     uppdateraHud();
     speak(S.uppg.rattText);
-    timer = setTimeout(nasta, 2100);
+    visaNasta();
+  }
+
+  /* Nästa: rösten får läsa klart förklaringen tills eleven trycker. Ingen klocka går vidare. */
+  function visaNasta() {
+    $('#nastarad').hidden = false;
+    $('#nasta').scrollIntoView({ block: 'nearest' });
   }
 
   function fel() {
@@ -305,6 +312,11 @@
   $('#spela').addEventListener('click', start);
   $('#spelaIgen').addEventListener('click', start);
   $('#klar').addEventListener('click', klar);
+  $('#nasta').addEventListener('click', function () {
+    if (S.fas !== 'klar') return;
+    $('#nastarad').hidden = true;
+    nasta();
+  });
 
   $('#ljudknapp').addEventListener('click', function () {
     S.ljud = !S.ljud;

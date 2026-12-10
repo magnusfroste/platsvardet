@@ -144,6 +144,7 @@ header {
 }
 #kotteRuta { width: 56px; flex: 0 0 56px; }
 #fbText { margin: 0; font-size: 18px; line-height: 1.35; }
+.nastarad { flex: 0 0 auto; margin: 6px 0 0; }
 
 /* ---------- slut ---------- */
 #ruta {
